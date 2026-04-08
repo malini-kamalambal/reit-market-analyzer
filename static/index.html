@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered market opportunity analyzer for investment research.">
+    <title>Market Opportunity Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="logo">
+                <span class="logo-text">Intelligent Ledger</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" id="nav-portfolio">Portfolio</a>
+                <a href="#" id="nav-research" class="active">Research</a>
+                <a href="#" id="nav-signals">Signals</a>
+                <a href="#" id="nav-reports">Reports</a>
+                <a href="#" id="nav-critique">Judge Critique</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search markets...">
+                </div>
+                <div class="nav-icons">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-cog"></i>
+                    <div class="user-avatar">
+                        <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d473530468e622fb2118f.svg" alt="User">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="layout-body">
+            <!-- Left Sidebar -->
+            <aside class="sidebar-left">
+                <div class="sidebar-section">
+                    <h3>Sub-Agents</h3>
+                    <div class="active-insights">ACTIVE INSIGHTS</div>
+                    <ul class="agent-list">
+                        <li class="active"><i class="fas fa-chart-bar"></i> Economic Agent</li>
+                        <li><i class="fas fa-hotel"></i> Hotel Market Agent</li>
+                        <li><i class="fas fa-brain"></i> Sentiment Agent</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>DATA SOURCES</h3>
+                    <ul class="source-list">
+                        <li><i class="fas fa-database"></i> FRED</li>
+                        <li><i class="fas fa-university"></i> BEA</li>
+                        <li><i class="fas fa-home"></i> HUD</li>
+                        <li><i class="fas fa-newspaper"></i> NewsAPI</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button class="btn-deploy"><i class="fas fa-plus"></i> Deploy New Agent</button>
+                </div>
+
+                <div class="sidebar-footer">
+                    <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> API Status</a>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div id="view-research">
+                    <!-- Hero Banner -->
+                    <section class="hero-banner">
+                        <h1>Market Opportunity Analyzer</h1>
+                        <p>Synthesize real-time macroeconomic indicators, sentiment shifts, and sub-agent intelligence to identify high-conviction investment corridors.</p>
+                    </section>
+
+                    <!-- Analysis Engine -->
+                    <section class="engine-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-question-circle"></i> Investment Thesis Engine</h2>
+                            <span class="badge-realtime">REAL-TIME PROCESSING</span>
+                        </div>
+                        <div class="query-box">
+                            <textarea id="query-input" placeholder="e.g., 'Analyze the correlation between rising interest rates and hospitality REIT performance in the Sun Belt region over the next 18 months...'"></textarea>
+                            <div class="query-actions">
+                                <i class="fas fa-paperclip"></i>
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                        </div>
+                        <div class="engine-footer">
+                            <div class="selected-sources">
+                                <span class="source-tag">FRED</span>
+                                <span class="source-tag">BEA</span>
+                                <span class="source-tag">X</span>
+                            </div>
+                            <button id="btn-run" class="btn-primary">Run Analysis</button>
+                        </div>
+                    </section>
+
+                    <!-- Results Section -->
+                    <section id="results-section" class="results-section hidden">
+                        <div class="section-header">
+                            <h2><i class="fas fa-check-circle"></i> Analysis Complete!</h2>
+                            <span class="text-muted">Time: 1.4s • Citations: 12</span>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <i class="fas fa-chart-line"></i>
+                                <h3>Investment Analysis</h3>
+                            </div>
+                            <div class="card-content" id="analysis-output">
+                                <!-- Output will be inserted here -->
+                            </div>
+                            <div class="metrics-row">
+                                <div class="metric-box">
+                                    <span class="label">OPPORTUNITY SCORE</span>
+                                    <span class="value score">88/100</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="label">VOLATILITY INDEX</span>
+                                    <span class="value risk">Low-Med</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="view-critique" class="hidden">
+                    <!-- Hero Banner for Critique -->
+                    <section class="hero-banner">
+                        <h1>Judge Critique Feedback</h1>
+                        <p>Auditor verification and self-correction logs for the generated reports.</p>
+                    </section>
+
+                    <section class="results-section">
+                        <div class="summary-card">
+                            <div class="card-header">
+                                <i class="fas fa-gavel"></i>
+                                <h3>Auditor Verification</h3>
+                            </div>
+                            <div class="card-content" id="audit-output">
+                                <!-- Audit output will be inserted here -->
+                                <p>Run an analysis to see auditor feedback.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar-right">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-lightbulb"></i> Example Queries</h3>
+                    <ul class="example-list">
+                        <li>
+                            <span>Unemployment Trend</span>
+                            <p>What is the unemployment trend in Austin vs. Nashville from 2014 to 2024?</p>
+                            <i class="fas fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <span>Real GDP Growth</span>
+                            <p>Compare the Real GDP growth rate for San Francisco County vs. Dallas County between 2022 and 2024.</p>
+                            <i class="fas fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <span>Housing Affordability</span>
+                            <p>Is housing in tourist hubs affordable for hospitality workforce? Check rent vs income in Maui county.</p>
+                            <i class="fas fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <span>Hotel Investment</span>
+                            <p>What is the 5 year hotel investment potential in Nashville?</p>
+                            <i class="fas fa-chevron-right"></i>
+                        </li>
+                        <li>
+                            <span>Hotel Investment</span>
+                            <p>What is the 5 year hotel investment potential in Dallas ?</p>
+                            <i class="fas fa-chevron-right"></i>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section network-activity">
+                    <h3><i class="fas fa-network-wired"></i> Network Activity</h3>
+                    <div class="activity-bars">
+                        <div class="activity-item">
+                            <span class="label">FRED DATA PIPELINE</span>
+                            <div class="progress-bar"><div class="progress green" style="width: 75%"></div></div>
+                            <span class="status-text">Ingesting Q3 GDP revision data...</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="label">SENTIMENT AGENT</span>
+                            <div class="progress-bar"><div class="progress orange" style="width: 40%"></div></div>
+                            <span class="status-text">Processing 1,240 financial news articles...</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="label">HOTEL MARKET AGENT</span>
+                            <div class="progress-bar"><div class="progress blue" style="width: 90%"></div></div>
+                            <span class="status-text">Optimizing occupancy forecasting...</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </aside>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
