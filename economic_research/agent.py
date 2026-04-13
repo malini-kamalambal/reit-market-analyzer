@@ -85,16 +85,16 @@ class ERAAgent:
         )
         return App(root_agent=era_agent, name="Economic_Research_Agent")
 
-    def generate_mckinsey_report(self, report_data: str, user_query: str) -> str:
+    def generate_executive_memo(self, report_data: str, user_query: str) -> str:
         """
         Calls Gemini 2.5 Flash directly to reformat the consolidated research
-        into a McKinsey-style executive report, tailored to the user's query.
+        into a Hospitality REIT Executive Memo, tailored to the user's query.
         """
         from google import genai
         
         client = genai.Client()
         
-        prompt = f"""You are a management consultant. Reformat the following research data into a professional McKinsey-style executive report.
+        prompt = f"""You are a Chief Investment Officer (CIO) for a Hospitality REIT. Reformat the following research data into a professional Hospitality REIT Executive Memo.
         Use standard Markdown. Focus on clarity, structure, and professional presentation.
 
         You should adapt the headers and sections to be highly relevant to the user's query: "{user_query}".
@@ -124,7 +124,7 @@ class ERAAgent:
         - Ensure all units are clear (e.g., Millions, Billions, %).
         - **Source Attribution**: You MUST include source attribution (e.g., "Source: FRED", "Source: News article") wherever numbers or news articles are referenced in the text or tables. If the source is not provided in the data, state "Source not specified".
         - Keep the tone professional, objective, and executive-ready.
-        - **Handling Failures**: If the provided data consists mostly of error messages, "Data unavailable" statements for all requested metrics, or indicates that the query failed entirely (e.g., "MSA FIPS not found"), do NOT generate a full McKinsey report. Instead, return a simple, clear error message explaining that the analysis could not be performed and summarize the failure.
+        - **Handling Failures**: If the provided data consists mostly of error messages, "Data unavailable" statements for all requested metrics, or indicates that the query failed entirely (e.g., "MSA FIPS not found"), do NOT generate a full Hospitality REIT Executive Memo. Instead, return a simple, clear error message explaining that the analysis could not be performed and summarize the failure.
         
         Data to include:
         {report_data}
@@ -137,7 +137,7 @@ class ERAAgent:
             )
             return response.text
         except Exception as e:
-            return f"⚠️ Failed to generate McKinsey report: {{e}}\\n\\nOriginal Data:\\n{{report_data}}"
+            return f"⚠️ Failed to generate Hospitality REIT Executive Memo: {{e}}\\n\\nOriginal Data:\\n{{report_data}}"
 
     def query(self, input: str) -> str:
         """Standard Reasoning Engine entry point."""
@@ -257,11 +257,11 @@ class ERAAgent:
                             if part.text:
                                 corrected_text += part.text
 
-                mckinsey_report = self.generate_mckinsey_report(corrected_text, input)
-                return f"{mckinsey_report}\n\n---\n### ⚖️ Auditor Judge Feedback on Initial Draft (Resolved via Self-Correction)\n{judge_text}"
+                executive_memo = self.generate_executive_memo(corrected_text, input)
+                return f"{executive_memo}\n\n---\n### ⚖️ Auditor Judge Feedback on Initial Draft (Resolved via Self-Correction)\n{judge_text}"
 
-            mckinsey_report = self.generate_mckinsey_report(full_text, input)
-            return f"{mckinsey_report}\n\n---\n### ⚖️ Auditor Judge Verification (Passed v1)\n{judge_text}"
+            executive_memo = self.generate_executive_memo(full_text, input)
+            return f"{executive_memo}\n\n---\n### ⚖️ Auditor Judge Verification (Passed v1)\n{judge_text}"
 
         except Exception as e:
             return f"{full_text}\n\n---\n⚠️ *Judge verification failed: {e}*"
